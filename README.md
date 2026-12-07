@@ -4,7 +4,7 @@
 experienced data scientist would: it checks the test is valid before it says who won, then gives one plain verdict:
 **SHIP**, **DON'T SHIP**, **NOT ENOUGH EVIDENCE** or **FIX THE TEST FIRST**.
 
-**[Get it on Agensi ($12)](https://www.agensi.io/creators/muhammad-shahmeer)** · **[Results page](https://m-shahmeer-kz.github.io/ab-test-analyst/)**
+**[Get it on Agensi ($12)](https://www.agensi.io/skills/a-b-test-experiment-analyst-ship-it-or-not-enough-evidenc)** · **[Results page](https://m-shahmeer-kz.github.io/ab-test-analyst/)**
 
 This repository is the public showcase: true results, the blind test, example reports. The skill itself is sold on Agensi.
 
