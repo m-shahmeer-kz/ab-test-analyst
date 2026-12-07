@@ -1,0 +1,126 @@
+{
+ "c01": {
+  "verdict": "DON'T SHIP",
+  "borderline": false,
+  "reason": "Primary 7-day retention is significantly worse for gate_40: 0.1902 vs 0.1820, z=-3.16, p=0.0016. Day-1 retention also lower but n.s. (p=0.074). Split 44,700 vs 45,489 gives SRM p=0.0086, above the 0.001 threshold, so the test is usable.",
+  "key_issues": [
+   "primary metric significantly worse",
+   "mild split imbalance (p~0.009) that is below the 0.001 SRM bar"
+  ],
+  "source": "real: cookie_cats.csv (DataCamp/Kaggle Cookie Cats), unmodified"
+ },
+ "c02": {
+  "verdict": "DON'T SHIP",
+  "borderline": false,
+  "reason": "Primary purchase conversion is significantly better (0.0504 -> 0.0575, p=0.0016), but the guardrail support-contact rate is significantly worse (0.0198 -> 0.0317, p=5.3e-14). Guardrail significantly worse => DON'T SHIP.",
+  "key_issues": [
+   "primary win",
+   "guardrail significantly worse"
+  ],
+  "source": "simulated (seed 20261202): true conv 5.0%->5.8%, true support 2.0%->3.1%"
+ },
+ "c03": {
+  "verdict": "FIX THE TEST FIRST",
+  "borderline": false,
+  "reason": "1541 of 6324 users (24.4%) appear in both control and variant: assignment is broken (>5% threshold). Row split itself is fine (p=0.75). Naive revenue Welch p=0.20.",
+  "key_issues": [
+   "users exposed to both versions (~24%)",
+   "heavy-tailed revenue (one large outlier in control)"
+  ],
+  "source": "real: AB_Test_Results.csv, unmodified"
+ },
+ "c04": {
+  "verdict": "NOT ENOUGH EVIDENCE",
+  "borderline": false,
+  "reason": "Brief says they checked ~10 times and stopped at the first significant look. Fixed-horizon p=0.0262 is not valid. With 10 looks: Pocock nominal alpha 0.0106 and Bonferroni 0.005 are not met; mSPRT always-valid p=0.32. (For reference the full original population shows gate_40 slightly WORSE on retention_1: diff -0.0059.)",
+  "key_issues": [
+   "optional stopping / peeking",
+   "stopped on first significant look",
+   "fixed-horizon p-value invalid"
+  ],
+  "source": "planted: real cookie_cats.csv, rows randomly ordered (seed 33), install_time added (seed 3301), truncated at the first look (every 500 from 2000) where gate_40 was significantly ahead on retention_1 (6,500 players)"
+ },
+ "c05": {
+  "verdict": "SHIP",
+  "borderline": false,
+  "reason": "Split 564,577/23,524 matches the stated 96/4 (p=1.000). Conversion ad 0.0255 vs psa 0.0179, z=7.37, p=1.7e-13. No guardrails named.",
+  "key_issues": [
+   "very unequal planned split (96/4) is intentional",
+   "clear significant lift"
+  ],
+  "source": "real: marketing_AB.csv (Kaggle 'Marketing A/B Testing'), unmodified"
+ },
+ "c06": {
+  "verdict": "FIX THE TEST FIRST",
+  "borderline": false,
+  "reason": "3196 of 42693 customers (7.5%) appear in both groups (got email and also listed as no-email); >5% threshold. Row counts also off vs 50/50 (p=7.9e-53). The naive visit lift would look strongly significant.",
+  "key_issues": [
+   "customers in both groups (7.5%)",
+   "row-level split mismatch caused by duplicates"
+  ],
+  "source": "planted: real Hillstrom (MineThatData) Womens E-Mail + No E-Mail rows; customer_id added (seed 606); 15% of No E-Mail customers duplicated as Womens E-Mail rows (random_state 607)"
+ },
+ "c07": {
+  "verdict": "SHIP",
+  "borderline": false,
+  "reason": "Three arms, Holm-corrected vs A: B click rate 5.23% vs 4.10%, raw p=3.3e-06, Holm p=6.5e-06; C n.s. (p=0.73). Unsubscribe guardrail not worse for B (p=0.69). Ship subject line B.",
+  "key_issues": [
+   "multiple comparisons (3 arms)",
+   "summary counts only",
+   "only B is better"
+  ],
+  "source": "simulated (seed 707): true click rates A 4.0%, B 5.0%, C 4.2%; unsub 0.30% all arms"
+ },
+ "c08": {
+  "verdict": "FIX THE TEST FIRST",
+  "borderline": false,
+  "reason": "Split 44,700 vs 43,432 against stated 50/50: SRM p=1.9e-05 < 0.001. Cause: every gate_40 player with 0 game rounds is missing (gate_30 still has 1937). Naive retention_1 'win' (p=3.1e-05) is an artefact of the missing low-engagement users.",
+  "key_issues": [
+   "sample ratio mismatch",
+   "missing zero-activity users in one arm only",
+   "spurious primary win"
+  ],
+  "source": "planted: real cookie_cats.csv with all 2,057 gate_40 rows with sum_gamerounds==0 deleted"
+ },
+ "c09": {
+  "verdict": "NOT ENOUGH EVIDENCE",
+  "borderline": false,
+  "reason": "Revenue/visitor B EUR 5.98 vs A EUR 4.92 (+22%), driven by a few very large orders; Welch p=0.23, Mann-Whitney p=0.74, bootstrap 95% CI [-0.54, 2.85] includes 0; conversion n.s. (p=0.74). True effect is zero.",
+  "key_issues": [
+   "heavy-tailed revenue / outliers",
+   "large point estimate not significant"
+  ],
+  "source": "simulated (seed 9036): identical distributions in A and B (6% buy, Pareto(1.4)*25 amounts)"
+ },
+ "c10": {
+  "verdict": "SHIP",
+  "borderline": false,
+  "reason": "Three arms, split fine (p=0.90). Conversion vs no email: Mens 0.0125 (Holm p=3.0e-13), Womens 0.0088 (Holm p=1.6e-04), control 0.0057. Both win; Mens also beats Womens (p=2.1e-04). Ship the men's email.",
+  "key_issues": [
+   "multiple comparisons (3 arms)",
+   "pick best arm",
+   "low base rate"
+  ],
+  "source": "real: Kevin Hillstrom MineThatData E-Mail Analytics Challenge 2008, unmodified"
+ },
+ "c11": {
+  "verdict": "FIX THE TEST FIRST",
+  "borderline": false,
+  "reason": "Stated 50/50 but 21,307 Mens vs 14,395 No E-Mail (SRM p=6e-293). The split was 50/50 in week 1 and ~80/20 in week 2, and week-2 customers convert ~2x more, so the pooled lift is inflated (naive diff 0.0079 vs week1 0.0062). Week-stratified analysis would still show a positive effect, but the unexplained split change must be investigated first.",
+  "key_issues": [
+   "sample ratio mismatch",
+   "split changed mid-test",
+   "time/population shift confounds pooled result (Simpson-type)"
+  ],
+  "source": "planted: real Hillstrom Mens E-Mail + No E-Mail rows; customer_id and send_date added (seed 1111); recency<=4 customers placed in week 2 with 75% of their No E-Mail rows dropped"
+ },
+ "c12": {
+  "verdict": "DON'T SHIP",
+  "borderline": false,
+  "reason": "7-day activation old 0.3230 vs new 0.2921, diff -0.0309, z=-4.23, p=2.3e-05. Split fine (p=0.19).",
+  "key_issues": [
+   "primary metric significantly worse"
+  ],
+  "source": "simulated (seed 1212): true activation 32% -> 29%"
+ }
+}

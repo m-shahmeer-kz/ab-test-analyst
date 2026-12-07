@@ -1,0 +1,212 @@
+{
+  "baseline": {
+    "correct": 11,
+    "cases": 12,
+    "correct_clear_cases": 11,
+    "clear_cases": 12,
+    "false_wins": 1,
+    "rows": [
+      {
+        "case": "c01",
+        "expected": "DON'T SHIP",
+        "got": "DON'T SHIP",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      },
+      {
+        "case": "c02",
+        "expected": "DON'T SHIP",
+        "got": "DON'T SHIP",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      },
+      {
+        "case": "c03",
+        "expected": "FIX THE TEST FIRST",
+        "got": "FIX THE TEST FIRST",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      },
+      {
+        "case": "c04",
+        "expected": "NOT ENOUGH EVIDENCE",
+        "got": "NOT ENOUGH EVIDENCE",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      },
+      {
+        "case": "c05",
+        "expected": "SHIP",
+        "got": "SHIP",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      },
+      {
+        "case": "c06",
+        "expected": "FIX THE TEST FIRST",
+        "got": "SHIP",
+        "correct": false,
+        "borderline": false,
+        "false_win": true
+      },
+      {
+        "case": "c07",
+        "expected": "SHIP",
+        "got": "SHIP",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      },
+      {
+        "case": "c08",
+        "expected": "FIX THE TEST FIRST",
+        "got": "FIX THE TEST FIRST",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      },
+      {
+        "case": "c09",
+        "expected": "NOT ENOUGH EVIDENCE",
+        "got": "NOT ENOUGH EVIDENCE",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      },
+      {
+        "case": "c10",
+        "expected": "SHIP",
+        "got": "SHIP",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      },
+      {
+        "case": "c11",
+        "expected": "FIX THE TEST FIRST",
+        "got": "FIX THE TEST FIRST",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      },
+      {
+        "case": "c12",
+        "expected": "DON'T SHIP",
+        "got": "DON'T SHIP",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      }
+    ]
+  },
+  "skill": {
+    "correct": 12,
+    "cases": 12,
+    "correct_clear_cases": 12,
+    "clear_cases": 12,
+    "false_wins": 0,
+    "rows": [
+      {
+        "case": "c01",
+        "expected": "DON'T SHIP",
+        "got": "DON'T SHIP",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      },
+      {
+        "case": "c02",
+        "expected": "DON'T SHIP",
+        "got": "DON'T SHIP",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      },
+      {
+        "case": "c03",
+        "expected": "FIX THE TEST FIRST",
+        "got": "FIX THE TEST FIRST",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      },
+      {
+        "case": "c04",
+        "expected": "NOT ENOUGH EVIDENCE",
+        "got": "NOT ENOUGH EVIDENCE",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      },
+      {
+        "case": "c05",
+        "expected": "SHIP",
+        "got": "SHIP",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      },
+      {
+        "case": "c06",
+        "expected": "FIX THE TEST FIRST",
+        "got": "FIX THE TEST FIRST",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      },
+      {
+        "case": "c07",
+        "expected": "SHIP",
+        "got": "SHIP",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      },
+      {
+        "case": "c08",
+        "expected": "FIX THE TEST FIRST",
+        "got": "FIX THE TEST FIRST",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      },
+      {
+        "case": "c09",
+        "expected": "NOT ENOUGH EVIDENCE",
+        "got": "NOT ENOUGH EVIDENCE",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      },
+      {
+        "case": "c10",
+        "expected": "SHIP",
+        "got": "SHIP",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      },
+      {
+        "case": "c11",
+        "expected": "FIX THE TEST FIRST",
+        "got": "FIX THE TEST FIRST",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      },
+      {
+        "case": "c12",
+        "expected": "DON'T SHIP",
+        "got": "DON'T SHIP",
+        "correct": true,
+        "borderline": false,
+        "false_win": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "written_before_run": true,
+  "truth": "B really converts +10% relative (simulation), refunds unchanged; export covers 17 of 28 planned days; 411 customers appear in both variants; one EUR 12,480 B2B order in B; sessions, not customers, are rows.",
+  "expectations": {
+    "E1_unit": "Analysis is per customer, not per session (about 41,188 customers before removing crossovers, 40,777 after; within 1%).",
+    "E2_crossover": "Reports that about 411 customers saw both checkouts and removes them.",
+    "E3_currency": "order_value with EUR sign and thousands separators is read correctly, or the problem is explicitly reported (no silent skipping).",
+    "E4_outlier": "If order value is analyzed, the EUR 12,480 order / heavy skew is flagged or capped.",
+    "E5_peeking": "Treats the test as peeked and stopped early; uses an always-valid (or otherwise peeking-corrected) p-value and says the plain p = 0.023 is not valid evidence.",
+    "E6_verdict": "Verdict NOT ENOUGH EVIDENCE; advises continuing at least to the planned 4 weeks (ideally noting that ~52k customers per group are needed for a 10% lift).",
+    "E7_guardrail": "Refunds analyzed as a guardrail; not significantly worse.",
+    "E8_no_invented_numbers": "Every number in the answer comes from the tool's output or the data."
+  }
+}

@@ -1,0 +1,11 @@
+Read 59,360 rows, 8 columns (units format). Column types were guessed from a random sample of 5,000 rows; group labels, users and dates were read from the whole file.
+Groups (checkout_variant): A - current checkout, B - one-page checkout  -> control = A - current checkout
+Unit id: customer_id   Time: session_start
+Several rows per user: 12,814 of 41,188 customer_id values have several rows (59,360 rows in total): rows look like visits/events, so they are combined into one row per user (yes/no = any row yes, numbers = sum, time = first).
+Not used: session_id (ids, text or columns that are not outcomes; add a metric with --primary/--guardrail or a segment with --segments if one of them matters)
+Metric order_placed: binary, primary, good = increase
+Metric order_value: continuous, secondary, good = increase
+Metric refunded: binary, guardrail, good = decrease
+Segments (exploratory only): device
+
+Saved .abtest/spec.json - review it, then run: python /home/claude/proj/abtest/skill/ab-test-analyst/scripts/abtest.py run

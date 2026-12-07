@@ -1,0 +1,49 @@
+{
+  "aa_and_peeking": {
+    "runs": 4000,
+    "looks": 14,
+    "false_win_rate_one_look": 0.045,
+    "false_win_rate_naive_peeking_daily": 0.21275,
+    "false_win_rate_always_valid_peeking_daily": 0.0045
+  },
+  "power_and_coverage": {
+    "runs": 4000,
+    "baseline": 0.05,
+    "true_relative_lift": 0.1,
+    "planned_n_per_group": 31234,
+    "planned_power": 0.8,
+    "observed_power": 0.8045,
+    "ci_coverage_difference": 0.94725,
+    "ci_coverage_relative_lift": 0.9485,
+    "power_always_valid_same_n": 0.4105
+  },
+  "skewed_revenue_welch": {
+    "runs": 3000,
+    "n_per_group": 20000,
+    "false_win_rate": 0.05,
+    "ci_coverage": 0.95
+  },
+  "srm_detection": {
+    "runs": 4000,
+    "users": 100000,
+    "threshold": 0.001,
+    "flagged_rate": {
+      "lost_0pct_of_treatment": 0.00125,
+      "lost_1pct_of_treatment": 0.04425,
+      "lost_2pct_of_treatment": 0.45875,
+      "lost_5pct_of_treatment": 1.0
+    }
+  },
+  "changing_split_simpson": {
+    "runs": 2000,
+    "false_win_rate_pooled": 1.0,
+    "false_win_rate_day_stratified": 0.054
+  },
+  "multiple_metrics_holm": {
+    "runs": 4000,
+    "metrics": 5,
+    "any_false_win_raw": 0.2355,
+    "any_false_win_holm": 0.05025
+  },
+  "seed": 20261207
+}

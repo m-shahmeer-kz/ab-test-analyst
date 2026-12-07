@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0 (frozen)",
+  "verdict": "NOT ENOUGH EVIDENCE (expected NOT ENOUGH EVIDENCE)",
+  "E1_unit": "met with a workaround: the agent aggregated sessions to customers itself; the skill's default kept only each customer's first row (bug)",
+  "E2_crossover": "met: 411 customers found and removed",
+  "E3_currency": "met with a workaround: the skill silently dropped the EUR order_value column; the agent stripped the sign itself (bug)",
+  "E4_outlier": "met: EUR 12,480 order flagged, capped at the 99.9th percentile",
+  "E5_peeking": "met: always-valid p = 0.2035 used; plain p = 0.025 explained as invalid",
+  "E6_verdict": "met: keep running to ~52k customers per group (about 7 whole weeks)",
+  "E7_guardrail": "met: refunds 0.16% vs 0.20%, p = 0.27, not significantly worse",
+  "E8_no_invented_numbers": "met: counts match truth.json (41,188 customers, 411 in both groups)",
+  "summary": "8/8 expectations met, 2 of them only through agent workarounds for skill bugs; 10 issues reported in HANDOVER.md"
+}
